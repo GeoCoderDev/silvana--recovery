@@ -10,6 +10,11 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Prisma (modo sin motor binario) carga un .wasm en tiempo de ejecución que el
+  // rastreo de archivos de Next no detecta: sin esto, Vercel responde 500.
+  outputFileTracingIncludes: {
+    '/api/**/*': ['./node_modules/.prisma/client/**/*', './node_modules/@prisma/client/**/*'],
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
