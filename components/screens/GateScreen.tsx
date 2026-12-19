@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { api } from '@/lib/client/api';
 import type { ClientState } from '@/lib/types';
 import { Card, Spinner, Title } from '@/components/ui/Card';
-import { PhoneInput } from '@/components/ui/PhoneInput';
+import { OtpInput } from '@/components/ui/OtpInput';
 
 type Props = { attemptsLeft: number; onState: (s: ClientState) => void };
 
@@ -40,6 +40,9 @@ export function GateScreen({ attemptsLeft, onState }: Props) {
       setNetError(true);
     } finally {
       setBusy(false);
+      // El input se deshabilita mientras verifica: al terminar devolvemos el foco
+      // para que ella pueda corregir un dígito sin volver a tocar la pantalla.
+      window.setTimeout(() => document.getElementById('gate-phone')?.focus(), 30);
     }
   }
 
@@ -55,16 +58,16 @@ export function GateScreen({ attemptsLeft, onState }: Props) {
 
       <form onSubmit={onSubmit} className="mt-8" noValidate>
         <p className="text-balance text-center text-[0.95rem] font-medium leading-snug text-gold-300">
-          Solo tú tienes la clave de acceso (9 dígitos)
+          Solo tú tienes la clave de acceso
         </p>
         <p className="mb-4 mt-1.5 text-balance text-center text-xs leading-snug text-blush-200/55">
-          Te la di el martes antes de despedirnos. Si eres Silvana, sabes qué va aquí 😉
+          Si eres Silvana, sabes qué va aquí 😉
         </p>
 
         <div ref={shakeRef}>
-          <PhoneInput
+          <OtpInput
             id="gate-phone"
-            label="Clave de acceso (9 dígitos)"
+            label="Clave de acceso"
             value={phone}
             onChange={setPhone}
             disabled={busy}
