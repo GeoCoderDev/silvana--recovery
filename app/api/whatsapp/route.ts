@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   await logEventSafe(session.id, 'WHATSAPP_CLICKED', getCtx(req));
 
   const { TARGET_PHONE, WHATSAPP_COUNTRY_CODE } = getEnv();
-  const text = encodeURIComponent('Hola 😊 soy Silvana');
+  const text = encodeURIComponent('Hola, soy Silvana');
   const res = NextResponse.redirect(`https://wa.me/${WHATSAPP_COUNTRY_CODE}${TARGET_PHONE}?text=${text}`, 302);
   res.headers.set('Referrer-Policy', 'no-referrer');
   return res;

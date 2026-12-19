@@ -50,7 +50,7 @@ export function GateScreen({ attemptsLeft, onState }: Props) {
       <Title>Para Silvana</Title>
 
       <p className="mx-auto mt-5 max-w-[22rem] text-balance text-center text-[0.95rem] leading-relaxed text-blush-200/80">
-        Acceso exclusivo para Silvana. Si eres su compañero/a, porfa hazle llegar esto sin hacer trampa 😁
+        Acceso exclusivo para Silvana. Si eres su compañero/a, porfa hazle llegar esto sin hacer trampa
       </p>
 
       <form onSubmit={onSubmit} className="mt-8" noValidate>
@@ -73,7 +73,7 @@ export function GateScreen({ attemptsLeft, onState }: Props) {
         <div className="mt-3 min-h-[2.75rem] text-center" aria-live="polite">
           {showWrong && (
             <p className="animate-fade-in text-sm text-blush-300">
-              Mmm, ese no es. {attemptsLeft === 1 ? 'Te queda 1 intento' : `Te quedan ${attemptsLeft} intentos`} 🙈
+              Mmm, ese no es. {attemptsLeft === 1 ? 'Te queda 1 intento' : `Te quedan ${attemptsLeft} intentos`}
             </p>
           )}
           {netError && (

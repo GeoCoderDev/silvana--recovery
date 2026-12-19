@@ -54,7 +54,7 @@ export function QuestionScreen({ lead, question, onState }: Props) {
       </div>
 
       <p className="mt-5 min-h-[1.25rem] text-center text-sm text-blush-300" aria-live="polite">
-        {error ? 'No pude registrar tu respuesta. Inténtalo de nuevo 🙈' : ''}
+        {error ? 'No pude registrar tu respuesta. Inténtalo de nuevo' : ''}
       </p>
     </Card>
   );

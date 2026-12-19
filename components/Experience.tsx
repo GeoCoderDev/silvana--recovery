@@ -64,7 +64,7 @@ export function Experience() {
         {view.stage === 'error' && (
           <Card>
             <p className="text-center text-[0.98rem] leading-relaxed text-blush-200/85">
-              Se me cruzó un cable 🙈 Intenta de nuevo.
+              Se me cruzó un cable Intenta de nuevo.
             </p>
             <button type="button" className="btn-gold mt-6" onClick={retry}>
               Reintentar

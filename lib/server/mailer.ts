@@ -53,7 +53,7 @@ export async function notifySubmission(input: {
   const when = input.submittedAt.toLocaleString('es-PE', { timeZone: 'America/Lima' });
   const choiceLabel = input.choice === 'SI' ? 'Sí' : 'No';
   const text = [
-    '💌 Silvana te dejó su número',
+    'Silvana te dejó su número',
     '',
     `Opción elegida: ${choiceLabel}`,
     `Número: ${input.phone}`,
@@ -61,10 +61,10 @@ export async function notifySubmission(input: {
   ].join('\n');
   const html = `
     <div style="font-family:Georgia,serif;background:#1b0910;color:#f4cfcd;padding:28px;border-radius:16px;max-width:480px">
-      <h2 style="margin:0 0 12px;color:#e6cf9c">💌 Silvana te dejó su número</h2>
+      <h2 style="margin:0 0 12px;color:#e6cf9c">Silvana te dejó su número</h2>
       <p style="margin:4px 0">Opción elegida: <b>${esc(choiceLabel)}</b></p>
       <p style="margin:4px 0;font-size:22px">Número: <b>${esc(input.phone)}</b></p>
       <p style="margin:12px 0 0;opacity:.7;font-size:13px">${esc(when)} (hora de Lima)</p>
     </div>`;
-  return sendMailSafe({ subject: `💌 Silvana respondió (${choiceLabel}) — ${input.phone}`, text, html });
+  return sendMailSafe({ subject: `Silvana respondió (${choiceLabel}) — ${input.phone}`, text, html });
 }

@@ -49,11 +49,11 @@ export function MessageScreen({ message, draft, onState }: Props) {
         />
 
         <p className="mt-4 text-balance text-center text-[0.72rem] leading-snug text-blush-200/45">
-          Se va guardando mientras escribes, por si se cierra la pantalla 💌
+          Se va guardando mientras escribes, por si se cierra la pantalla
         </p>
 
         <div className="mt-4 min-h-[1.5rem] text-center text-sm text-blush-300" aria-live="polite">
-          {error ? 'No se pudo enviar. Inténtalo otra vez 🙈' : ''}
+          {error ? 'No se pudo enviar. Inténtalo otra vez' : ''}
         </div>
 
         <button type="submit" className="btn-gold flex items-center justify-center gap-2" disabled={phone.length !== 9 || busy}>
