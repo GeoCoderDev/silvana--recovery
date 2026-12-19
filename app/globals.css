@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #12060b;
+  color: #f4cfcd;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: 'Manrope Variable', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(217, 141, 149, 0.35);
+}
+
+@layer components {
+  .bg-aura {
+    background:
+      radial-gradient(90% 55% at 50% -5%, rgba(122, 42, 74, 0.6), transparent 70%),
+      radial-gradient(70% 50% at 100% 100%, rgba(196, 161, 91, 0.14), transparent 70%),
+      radial-gradient(60% 45% at 0% 85%, rgba(90, 31, 56, 0.45), transparent 70%),
+      #12060b;
+  }
+
+  .glass {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.022));
+    border: 1px solid rgba(233, 178, 179, 0.16);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    backdrop-filter: blur(18px) saturate(120%);
+    box-shadow:
+      0 30px 80px -30px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  .title-gold {
+    background: linear-gradient(100deg, #f1e1bd 0%, #e6cf9c 30%, #e9b2b3 65%, #f1e1bd 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 1.1rem;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(214, 184, 120, 0.28);
+    padding: 1rem 1.1rem;
+    text-align: center;
+    font-size: 1.6rem; /* >=16px evita el zoom de iOS */
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    font-variant-numeric: tabular-nums;
+    color: #fbe6e4;
+    caret-color: #e6cf9c;
+    outline: none;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      background 0.25s ease;
+  }
+  .field::placeholder {
+    color: rgba(244, 207, 205, 0.22);
+    letter-spacing: 0.22em;
+  }
+  .field:focus {
+    border-color: rgba(230, 207, 156, 0.7);
+    background: rgba(0, 0, 0, 0.36);
+    box-shadow: 0 0 0 4px rgba(214, 184, 120, 0.12);
+  }
+  .field[aria-invalid='true'] {
+    border-color: rgba(217, 141, 149, 0.8);
+    box-shadow: 0 0 0 4px rgba(217, 141, 149, 0.14);
+  }
+
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    border-radius: 9999px;
+    padding: 0.95rem 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #2a0f1b;
+    background: linear-gradient(115deg, #c4a15b 0%, #e6cf9c 40%, #e9b2b3 75%, #d7b878 100%);
+    background-size: 220% 100%;
+    box-shadow:
+      0 10px 30px -10px rgba(214, 184, 120, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition:
+      transform 0.18s ease,
+      filter 0.25s ease,
+      opacity 0.25s ease,
+      background-position 0.6s ease;
+  }
+  .btn-gold:hover:not(:disabled) {
+    background-position: 100% 0;
+    filter: brightness(1.05);
+  }
+  .btn-gold:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+  .btn-gold:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: saturate(0.6);
+  }
+
+  .btn-rose {
+    width: 100%;
+    border-radius: 1.2rem;
+    padding: 1.05rem 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fbe6e4;
+    background: linear-gradient(150deg, rgba(122, 42, 74, 0.7), rgba(61, 22, 39, 0.75));
+    border: 1px solid rgba(233, 178, 179, 0.3);
+    box-shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition:
+      transform 0.18s ease,
+      border-color 0.25s ease,
+      background 0.25s ease,
+      opacity 0.25s ease;
+  }
+  .btn-rose:hover:not(:disabled) {
+    border-color: rgba(230, 207, 156, 0.65);
+    background: linear-gradient(150deg, rgba(150, 52, 92, 0.75), rgba(75, 26, 47, 0.8));
+  }
+  .btn-rose:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-rose:disabled {
+    cursor: wait;
+  }
+  .btn-rose[data-dim='true'] {
+    opacity: 0.35;
+  }
+
+  .link-quiet {
+    font-size: 0.82rem;
+    color: rgba(233, 178, 179, 0.6);
+    text-decoration: underline;
+    text-decoration-color: rgba(233, 178, 179, 0.25);
+    text-underline-offset: 4px;
+    transition: color 0.25s ease;
+  }
+  .link-quiet:hover {
+    color: rgba(241, 225, 189, 0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,102 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Choice {
+  SI
+  NO
+}
+
+enum EventType {
+  PAGE_OPENED
+  PHONE_CHECK_ATTEMPT
+  ACCESS_BLOCKED
+  CHOICE_SELECTED
+  PHONE_DRAFT_UPDATED
+  PHONE_SUBMITTED
+  WHATSAPP_CLICKED
+}
+
+/// Una fila por dispositivo/cookie que abre el link del QR.
+model Session {
+  id           String    @id @default(cuid())
+  createdAt    DateTime  @default(now()) @map("created_at")
+  lastSeenAt   DateTime  @default(now()) @map("last_seen_at")
+  ip           String
+  userAgent    String?   @map("user_agent")
+  attemptsUsed Int       @default(0) @map("attempts_used")
+  isBlocked    Boolean   @default(false) @map("is_blocked")
+  isUnlocked   Boolean   @default(false) @map("is_unlocked")
+  unlockedAt   DateTime? @map("unlocked_at")
+  /// Opción elegida en la pantalla 2 (definitiva).
+  chosenOption Choice?   @map("chosen_option")
+  /// La opción que quedó bloqueada para siempre.
+  lockedOption Choice?   @map("locked_option")
+  choiceAt     DateTime? @map("choice_at")
+
+  attempts Attempt[]
+  response Response?
+  logs     ActivityLog[]
+
+  @@map("sessions")
+}
+
+/// Cada intento de validar el número en la pantalla 1.
+model Attempt {
+  id         Int      @id @default(autoincrement())
+  sessionId  String   @map("session_id")
+  ip         String
+  phoneTried String   @map("phone_tried") @db.VarChar(16)
+  success    Boolean
+  distance   Int
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([ip, success, createdAt])
+  @@index([sessionId])
+  @@map("attempts")
+}
+
+/// Respuesta final de ella: guardado progresivo + envío.
+model Response {
+  id           Int       @id @default(autoincrement())
+  sessionId    String    @unique @map("session_id")
+  choice       Choice
+  partialPhone String    @default("") @map("partial_phone") @db.VarChar(16)
+  phone        String?   @db.VarChar(16)
+  isSubmitted  Boolean   @default(false) @map("is_submitted")
+  submittedAt  DateTime? @map("submitted_at")
+  /// Marca de orden del cliente para ignorar borradores que llegan tarde.
+  draftSeq     BigInt    @default(0) @map("draft_seq")
+  emailSentAt  DateTime? @map("email_sent_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("responses")
+}
+
+/// Auditoría completa de acciones.
+model ActivityLog {
+  id        Int       @id @default(autoincrement())
+  sessionId String    @map("session_id")
+  eventType EventType @map("event_type")
+  ip        String
+  userAgent String?   @map("user_agent")
+  payload   Json?
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+  @@index([eventType, createdAt])
+  @@map("activity_logs")
+}
