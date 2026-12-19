@@ -41,7 +41,7 @@ export function MessageScreen({ message, draft, onState }: Props) {
       <form onSubmit={onSubmit} className="mt-9" noValidate>
         <PhoneInput
           id="reply-phone"
-          label="Tu número de celular (9 dígitos)"
+          label="Tu número"
           value={phone}
           onChange={setPhone}
           disabled={busy}

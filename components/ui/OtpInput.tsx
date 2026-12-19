@@ -55,7 +55,7 @@ export function OtpInput({
               key={i}
               className={`flex h-12 min-w-0 flex-1 items-center justify-center rounded-xl border text-xl font-medium tabular-nums text-blush-50 transition-all duration-200 ${state} ${
                 char ? 'scale-[1.03]' : ''
-              }`}
+              } ${i > 0 && i % 3 === 0 ? 'ml-1.5 sm:ml-2' : ''}`}
             >
               {char ?? (active ? <span className="h-5 w-px animate-pulse bg-gold-300" /> : null)}
             </div>
