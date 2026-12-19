@@ -16,16 +16,10 @@ export function BlockedScreen() {
         mismo día de la semana, a la misma hora.
       </p>
       <p className="mx-auto mt-4 max-w-[20rem] text-balance text-center text-[0.9rem] leading-relaxed text-blush-200/70">
-        Esta semana no podré, así que te espero a partir de la próxima.
+        Esta semana estaré de viaje y no podré, así que te espero a partir de la próxima.
       </p>
       <p className="mt-5 text-center text-xs uppercase tracking-[0.28em] text-gold-300/80">
         Hacia las 8 p. m.
-      </p>
-
-      <div aria-hidden className="mx-auto my-6 h-px w-10 bg-gradient-to-r from-transparent via-gold-400/40 to-transparent" />
-
-      <p className="mx-auto max-w-[20rem] text-balance text-center font-display text-[1.05rem] italic leading-relaxed text-blush-200/70">
-        Eso sí: este martes no podré. Cuenta desde la semana siguiente.
       </p>
     </Card>
   );

@@ -78,24 +78,6 @@ export function GateScreen({ attemptsLeft, onState }: Props) {
         </div>
 
         <div className="mt-4 min-h-[3.5rem] text-center" aria-live="polite">
-          {!showWrong && !netError && phone.length === 0 && (
-            <p className="mx-auto max-w-[17rem] animate-fade-in text-balance text-xs leading-relaxed text-gold-300/70">
-              <svg
-                aria-hidden
-                viewBox="0 0 24 24"
-                className="-mt-0.5 mr-1.5 inline-block h-3.5 w-3.5 align-middle"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
-                <path d="M10.5 18.5h3" />
-              </svg>
-              Toca los casilleros y se abre el teclado numérico, como al marcar a alguien
-            </p>
-          )}
           {!showWrong && !netError && (
             <p className="animate-fade-in text-xs leading-snug text-blush-200/45">
               Toca cualquiera de los casilleros para empezar a escribir
