@@ -56,8 +56,8 @@ export function Experience() {
       <Backdrop />
       <main className="relative z-10 flex min-h-dvh items-center justify-center px-5 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(2.5rem,env(safe-area-inset-top))]">
         {view.stage === 'loading' && (
-          <div aria-label="Cargando" role="status" className="animate-beat text-4xl text-blush-300/80">
-            ♥
+          <div aria-label="Cargando" role="status" className="animate-beat text-2xl text-gold-400/70">
+            ✦
           </div>
         )}
 
