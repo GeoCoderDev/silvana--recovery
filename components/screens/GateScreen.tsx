@@ -50,18 +50,21 @@ export function GateScreen({ attemptsLeft, onState }: Props) {
       <Title>Para Silvana</Title>
 
       <p className="mx-auto mt-5 max-w-[22rem] text-balance text-center text-[0.95rem] leading-relaxed text-blush-200/80">
-        Acceso exclusivo para Silvana. Si eres su compañero/a, porfa hazle llegar esto sin hacer trampa
+        Acceso exclusivo para Silvana. Si eres alguien más y la conoces, porfa hazle llegar esto sin hacer trampa 😎
       </p>
 
       <form onSubmit={onSubmit} className="mt-8" noValidate>
-        <p className="mb-3 text-center text-xs uppercase tracking-[0.28em] text-gold-300/80">
-          Tu número de celular
+        <p className="text-balance text-center text-[0.95rem] font-medium leading-snug text-gold-300">
+          Solo tú tienes la clave de acceso (9 dígitos)
+        </p>
+        <p className="mb-4 mt-1.5 text-balance text-center text-xs leading-snug text-blush-200/55">
+          Te la di el martes antes de despedirnos. Si eres Silvana, sabes qué va aquí 😉
         </p>
 
         <div ref={shakeRef}>
           <PhoneInput
             id="gate-phone"
-            label="Tu número de celular (9 dígitos)"
+            label="Clave de acceso (9 dígitos)"
             value={phone}
             onChange={setPhone}
             disabled={busy}
