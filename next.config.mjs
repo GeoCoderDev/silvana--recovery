@@ -7,13 +7,16 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ];
 
+const prismaFiles = ['./node_modules/.prisma/client/**/*', './node_modules/@prisma/client/**/*'];
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Prisma (modo sin motor binario) carga un .wasm en tiempo de ejecución que el
   // rastreo de archivos de Next no detecta: sin esto, Vercel responde 500.
   outputFileTracingIncludes: {
-    '/api/**/*': ['./node_modules/.prisma/client/**/*', './node_modules/@prisma/client/**/*'],
+    '/api/**/*': prismaFiles,
+    '/visualizador': prismaFiles,
   },
   async headers() {
     return [

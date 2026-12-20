@@ -12,4 +12,3 @@ CREATE TABLE "admin_attempts" (
 
 -- CreateIndex
 CREATE INDEX "admin_attempts_ip_success_created_at_idx" ON "admin_attempts"("ip", "success", "created_at");
-a
