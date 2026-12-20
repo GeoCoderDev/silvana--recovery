@@ -3,7 +3,7 @@ import type { Prisma, Session } from '@prisma/client';
 import { prisma } from './db';
 import { getEnv } from './env';
 import { logEvent } from './events';
-import { hammingDistance, MAX_HAMMING_DISTANCE } from './hamming';
+import { matchPhone } from './phone-match';
 import type { Ctx } from './http';
 
 export type VerifyOutcome =
@@ -89,13 +89,14 @@ export async function attemptVerify(
       return { kind: 'blocked' };
     }
 
-    const distance = hammingDistance(phone, env.TARGET_PHONE);
-    const success = distance <= MAX_HAMMING_DISTANCE;
+    const match = matchPhone(phone, env.TARGET_PHONE);
+    const success = match.ok;
+    const distance = match.cost;
 
     await tx.attempt.create({
       data: { sessionId, ip: ctx.ip, phoneTried: phone, success, distance },
     });
-    await logEvent(tx, sessionId, 'PHONE_CHECK_ATTEMPT', ctx, { phone, success, distance });
+    await logEvent(tx, sessionId, 'PHONE_CHECK_ATTEMPT', ctx, { phone, success, distance, kind: match.kind });
 
     if (success) {
       await tx.session.update({

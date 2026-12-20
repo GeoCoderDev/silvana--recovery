@@ -65,7 +65,13 @@ export function describeEvent(type: string, payload: unknown): { title: string; 
     }
     case 'PHONE_CHECK_ATTEMPT': {
       const ok = p.success === true;
-      const d = typeof p.distance === 'number' && p.distance > 0 ? ` (${p.distance} dígito${p.distance === 1 ? '' : 's'} de diferencia)` : '';
+      const cost = typeof p.distance === 'number' ? p.distance : 0;
+      const d =
+        p.kind === 'blocks'
+          ? ` (bloques reordenados o repetidos${cost > 0 ? ` + ${cost} cambio${cost === 1 ? '' : 's'}` : ''})`
+          : cost > 0
+            ? ` (${cost} cambio${cost === 1 ? '' : 's'} de diferencia)`
+            : '';
       return {
         title: ok ? 'Probó la clave y acertó' : 'Probó la clave y falló',
         detail: `Ingresó ${str(p.phone) ?? '?'}${d}`,

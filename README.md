@@ -42,6 +42,14 @@ tests/                      hamming, saneado de teléfono, firma de cookies
 
 Para comprobarlo tras el build: `grep -rl "961863783" .next/static` → sin resultados.
 
+## Qué números acepta la clave
+
+El número real son 3 bloques (`961 863 783`). Se acepta un intento si, a partir del real:
+- cambió hasta **2 dígitos** (o intercambió dos dígitos vecinos), o
+- armó el número con **los mismos bloques en otro orden o repetidos** (`961 783 863`, `783 961 863`, `961 961 783`), y además tiene hasta 2 cambios de dígitos (`983 783 863`).
+
+Son ~78 mil números de mil millones (0,008 %): adivinar a ciegas sigue siendo inviable. La lógica está en `lib/server/phone-match.ts` y se prueba con `npm test`. En el visualizador, cada intento acertado indica el tipo (exacto, error de dígitos o bloques reordenados).
+
 ## Límite de intentos
 
 - Servidor: 3 fallos por cookie firmada (`HttpOnly`, `SameSite=Lax`, `Secure` en producción) **y** 3 fallos por IP (ventana `IP_LOCK_WINDOW_HOURS`). Transacción con advisory locks de Postgres: peticiones paralelas no pueden colar intentos extra.
