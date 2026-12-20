@@ -90,3 +90,16 @@ ALTER TABLE "responses" ADD CONSTRAINT "responses_session_id_fkey" FOREIGN KEY (
 
 -- AddForeignKey
 ALTER TABLE "activity_logs" ADD CONSTRAINT "activity_logs_session_id_fkey" FOREIGN KEY ("session_id") REFERENCES "sessions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- CreateTable
+CREATE TABLE "admin_attempts" (
+    "id" SERIAL NOT NULL,
+    "ip" TEXT NOT NULL,
+    "success" BOOLEAN NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "admin_attempts_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateIndex
+CREATE INDEX "admin_attempts_ip_success_created_at_idx" ON "admin_attempts"("ip", "success", "created_at");

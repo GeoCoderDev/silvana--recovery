@@ -44,3 +44,22 @@ test('cookies firmadas: ida y vuelta, y manipulación detectada', () => {
   // cambiar SI -> NO invalida la firma
   assert.equal(unpackChoice(secret, c.replace('.SI.', '.NO.')), null);
 });
+
+import { isValidAdmin, keysMatch, packAdmin } from '../lib/server/signing';
+
+test('sesión admin: válida, expirada, manipulada y clave rotada', () => {
+  const secret = 's'.repeat(40);
+  const now = 1_000_000;
+  const tok = packAdmin(secret, 'mi-clave', now + 5_000);
+  assert.ok(isValidAdmin(secret, 'mi-clave', tok, now));
+  assert.ok(!isValidAdmin(secret, 'mi-clave', tok, now + 6_000)); // expirada
+  assert.ok(!isValidAdmin(secret, 'otra-clave', tok, now)); // clave rotada
+  assert.ok(!isValidAdmin(secret, 'mi-clave', '9999999999999.' + tok.split('.')[1], now)); // exp alterada
+  assert.ok(!isValidAdmin(secret, 'mi-clave', undefined, now));
+});
+
+test('keysMatch: iguales sí, distintas (aun con distinto largo) no', () => {
+  assert.ok(keysMatch('abc123', 'abc123'));
+  assert.ok(!keysMatch('abc123', 'abc124'));
+  assert.ok(!keysMatch('abc', 'abc123'));
+});

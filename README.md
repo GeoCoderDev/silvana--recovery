@@ -52,6 +52,15 @@ Para comprobarlo tras el build: `grep -rl "961863783" .next/static` → sin resu
 
 La IP sale de `X-Forwarded-For` (primer valor). En Vercel/Cloudflare es fiable. Si lo despliegas detrás de un proxy propio, asegúrate de que sobrescriba ese header.
 
+## Visualizador privado (`/visualizador`)
+
+Panel solo para ti: lista cada visitante con fecha, IP, dispositivo, claves probadas, elección, número (enviado o borrador) y su **línea de tiempo completa en orden**, con los segundos entre acciones. Los borradores del número se agrupan (`9 → 98 → 98346`). La pestaña "Todas las acciones" muestra todo mezclado, más reciente o más antiguo primero. Hora de Lima.
+
+- Entras con la clave de `CLAVE_VISUALIZACION` (variable de entorno). Si cambias la clave, las sesiones abiertas se cierran solas.
+- Sesión de 12 h con cookie `HttpOnly` firmada. Máx. 5 fallos por IP cada 15 min (tabla `admin_attempts`).
+- Los datos se renderizan en el servidor: sin la cookie, el HTML no trae nada.
+- Si ya tenías las tablas creadas, ejecuta una vez `sql/002_admin_attempts.sql` (o `npx prisma migrate deploy`).
+
 ## Ver los datos
 
 ```sql

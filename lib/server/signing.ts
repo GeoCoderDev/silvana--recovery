@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 // Firma/verificación de cookies con HMAC-SHA256. Sin dependencias de entorno
 // para poder testearlo de forma aislada.
@@ -41,4 +41,37 @@ export function unpackChoice(secret: string, raw: string | undefined): ChoiceCoo
   if (choice !== 'SI' && choice !== 'NO') return null;
   if (!safeEqual(sig, mac(secret, 'choice', `${sessionId}:${choice}`))) return null;
   return { sessionId, choice };
+}
+
+// ---- Sesión del visualizador (admin) ----------------------------------------
+// El token lleva la expiración y está firmado con SESSION_SECRET + huella de la
+// clave: si cambias CLAVE_VISUALIZACION, todas las sesiones abiertas se invalidan.
+
+const keyFingerprint = (key: string) => createHash('sha256').update(key).digest('hex').slice(0, 16);
+
+export function packAdmin(secret: string, key: string, expiresAtMs: number): string {
+  const v = String(expiresAtMs);
+  return `${v}.${mac(secret, 'admin', `${v}:${keyFingerprint(key)}`)}`;
+}
+
+export function isValidAdmin(
+  secret: string,
+  key: string,
+  raw: string | undefined,
+  now: number = Date.now(),
+): boolean {
+  if (!raw) return false;
+  const idx = raw.indexOf('.');
+  if (idx <= 0) return false;
+  const v = raw.slice(0, idx);
+  const exp = Number(v);
+  if (!Number.isFinite(exp) || exp <= now) return false;
+  return safeEqual(raw.slice(idx + 1), mac(secret, 'admin', `${v}:${keyFingerprint(key)}`));
+}
+
+/** Comparación de claves en tiempo constante (compara hashes del mismo largo). */
+export function keysMatch(a: string, b: string): boolean {
+  const ha = createHash('sha256').update(a).digest();
+  const hb = createHash('sha256').update(b).digest();
+  return timingSafeEqual(ha, hb);
 }

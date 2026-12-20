@@ -19,6 +19,7 @@ const schema = z.object({
   TARGET_PHONE: z.string().regex(/^\d{9}$/, 'TARGET_PHONE debe tener 9 dígitos'),
   WHATSAPP_COUNTRY_CODE: optionalString.transform((v) => v ?? '51'),
   SESSION_SECRET: z.string().min(32, 'SESSION_SECRET debe tener al menos 32 caracteres'),
+  CLAVE_VISUALIZACION: optionalString,
   SMTP_USER: optionalString,
   SMTP_APP_PASSWORD: optionalString,
   NOTIFY_EMAIL: optionalString,

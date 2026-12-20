@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 // DIAGNÓSTICO TEMPORAL: ábrelo en el navegador (/api/health) para ver qué falla
 // en producción. No imprime valores secretos, solo nombres de variables y el
 // mensaje de error de la base. BÓRRALO cuando todo funcione.
-const REQUIRED = ['DATABASE_URL', 'TARGET_PHONE', 'SESSION_SECRET'] as const;
+const REQUIRED = ['DATABASE_URL', 'TARGET_PHONE', 'SESSION_SECRET', 'CLAVE_VISUALIZACION'] as const;
 
 export async function GET() {
   const env: Record<string, string> = {};
@@ -21,7 +21,7 @@ export async function GET() {
   try {
     await prisma.$queryRaw`SELECT 1`;
     db.conexion = 'ok';
-    for (const t of ['sessions', 'attempts', 'responses', 'activity_logs']) {
+    for (const t of ['sessions', 'attempts', 'responses', 'activity_logs', 'admin_attempts']) {
       try {
         await prisma.$queryRawUnsafe(`SELECT 1 FROM "${t}" LIMIT 1`);
         db[t] = 'ok';

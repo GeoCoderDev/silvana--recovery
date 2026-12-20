@@ -100,3 +100,14 @@ model ActivityLog {
   @@index([eventType, createdAt])
   @@map("activity_logs")
 }
+
+/// Intentos de ingreso al visualizador (límite anti fuerza bruta por IP).
+model AdminAttempt {
+  id        Int      @id @default(autoincrement())
+  ip        String
+  success   Boolean
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([ip, success, createdAt])
+  @@map("admin_attempts")
+}
